@@ -3,8 +3,23 @@
 .global main
 .type main, %function
 main:
-    // TODO: replace this branch with your implementation.
-    b not_implemented
+    main:
+    // Prologue: main calls analyze_array, so save x29/x30 (16 bytes, aligned).
+    stp     x29, x30, [sp, #-16]!
+    mov     x29, sp
+
+    // analyze_array(demo_array, demo_length, demo_results)
+    ldr     x0, =demo_array       // argument 1: array address
+    ldr     x9, =demo_length        // x9 = ADDRESS of demo_length
+    ldur    x1, [x9, #0]          // argument 2: the count stored there
+    ldr     x2, =demo_results     // argument 3: results address
+    bl      analyze_array
+
+    mov     x0, #0                // main returns ???
+
+    // Epilogue: restore x29/x30 and return.
+    ldp     x29, x30, [sp], #16
+    ret
 .size main, .-main
 .section .note.GNU-stack,"",@progbits
 
